@@ -336,7 +336,7 @@ window.CONTENU = {
       ]
     },
 
-    "2026-12-11": { type: "bon", titre: "Un massage de 20 minutes" },
+    "2026-12-11": { type: "bon", titre: "Un bain chaud préparé" },
 
     "2026-12-12": {
       type: "vraifaux",
@@ -368,7 +368,7 @@ window.CONTENU = {
 
     "2026-12-17": { type: "bon", titre: "Un repas de Noël de ton choix, fait avec amour" },
 
-    "2026-12-18": { type: "bon", titre: "Un bain chaud préparé" },
+    "2026-12-18": { type: "bon", titre: "Un massage de 20 minutes" },
 
     "2026-12-19": {
       type: "quiz",
