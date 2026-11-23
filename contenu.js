@@ -355,9 +355,9 @@ window.CONTENU = {
       ]
     },
 
-    "2026-12-13": { type: "pochette", numero: 5, indice: "Jamais deux sans trois" },
+    "2026-12-13": { type: "question", texte: "Si tu pouvais passer Noël n'importe où, ce serait où ?" },
 
-    "2026-12-14": { type: "question", texte: "Si tu pouvais passer Noël n'importe où, ce serait où ?" },
+    "2026-12-14": { type: "pochette", numero: 5, indice: "Jamais deux sans trois" },
 
     "2026-12-15": { type: "photo", src: "photo/photo_mardi_7.jpeg", legende: "Un petit souvenir de nous 🥰" },
 
