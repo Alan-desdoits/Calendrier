@@ -303,8 +303,8 @@ window.CONTENU = {
       titre: "Qu'est-ce que je préfère ? Nous deux",
       questions: [
         { q: "Qui a envoyé le premier message ?",
-          choix: ["Moi", "Toi", "Un ami en commun", "Personne, on s'est croisés"], bonnes: [0],
-          explication: "C'est moi. Je dis ça, je dis rien." },
+          choix: ["Moi", "Toi", "Un ami en commun", "Personne, on s'est croisés"], bonnes: [1],
+          explication: "C'est moi qui t'ai écrit en premier. Je dis ça, je dis rien." },
         { q: "Le premier endroit où nous sommes sortis ?",
           choix: ["À l'opéra", "Au parc", "À Cultura", "Au bowling"], bonnes: [0],
           explication: "À l'opéra, pas mal pour une première sortie." },
