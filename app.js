@@ -1009,6 +1009,15 @@
     setTimeout(() => input.focus(), 50);
   }
 
+  // Choisir un jour dans la barre de test : la page se recharge comme si on était ce jour-là
+  // (cases verrouillées après, enveloppe du 24, cases de la suite…). Vider le champ rouvre tout.
+  const champJour = $('#jour-test');
+  champJour.value = params.get('date') || '';
+  $('#jour-test-zone').hidden = DEMO;
+  champJour.addEventListener('change', () => {
+    location.search = champJour.value ? '?date=' + champJour.value : '';
+  });
+
   $('#quitter-test').addEventListener('click', () => {
     modeTest = false;
     stock.effacer('avent-test');

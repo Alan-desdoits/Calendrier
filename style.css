@@ -621,3 +621,12 @@ body.verrouille .entete, body.verrouille .grille, body.verrouille .barre-test { 
 .case.arrive { animation: arrive-case .75s cubic-bezier(.2, .8, .3, 1.15) backwards; }
 @keyframes arrive-case { from { transform: translateY(80px) scale(.4) rotate(-6deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .case.arrive { animation: none; } }
+
+/* Choix du jour simulé dans la barre de test */
+.barre-test { flex-wrap: wrap; }
+.jour-test { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.jour-test input {
+  font: inherit; font-size: 16px; color: var(--vert); background: #fff;
+  border: 0; border-radius: 999px; padding: 3px 10px; min-height: 30px;
+}
+.jour-test[hidden] { display: none; }
