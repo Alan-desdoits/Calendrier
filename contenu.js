@@ -416,12 +416,53 @@ window.CONTENU = {
 
     "2026-12-25": { type: "texte", texte: "À COMPLÉTER : la case du 25 décembre" },
 
-    "2026-12-26": { type: "texte", texte: "À COMPLÉTER : la case du 26 décembre" },
+    "2026-12-26": { type: "bon", titre: "Une soirée crêpes, raclette ou tartiflette" },
 
-    "2026-12-27": { type: "texte", texte: "À COMPLÉTER : la case du 27 décembre" },
+    "2026-12-27": { type: "photo", src: "photo/photo_souvenir_27.jpeg", legende: "Un petit souvenir de nous 🥰" },
 
-    "2026-12-28": { type: "texte", texte: "À COMPLÉTER : la case du 28 décembre" },
+    "2026-12-28": {
+      type: "quiz",
+      titre: "Le tour du monde du Nouvel An",
+      questions: [
+        { q: "En Espagne, que mange-t-on sur les douze coups de minuit ?",
+          choix: ["Douze grains de raisin", "Douze olives", "Douze amandes", "Une part de tortilla"], bonnes: [0],
+          explication: "Un grain de raisin à chaque coup de minuit, un pour chaque mois. Il faut les avaler à temps, et c'est plus dur qu'on ne croit." },
+        { q: "Au Brésil, que fait-on pour bien commencer l'année ?",
+          choix: ["On s'habille en blanc", "On saute sept vagues", "On s'habille en noir", "On allume douze bougies"], bonnes: [0, 1],
+          explication: "On s'habille en blanc et on saute sept vagues sur la plage, en faisant un vœu à chaque vague." },
+        { q: "Au Japon, combien de fois sonnent les cloches des temples la nuit du Nouvel An ?",
+          choix: ["12 fois", "50 fois", "108 fois", "365 fois"], bonnes: [2],
+          explication: "108 fois, une pour chacun des désirs qui nous encombrent, selon le bouddhisme. On commence l'année le cœur léger." },
+        { q: "Au Danemark, que fait-on le soir du 31 ?",
+          choix: ["On saute d'une chaise à minuit", "On casse de la vaisselle contre la porte de ses amis", "On offre un poisson rouge", "On cache des œufs dans la maison"], bonnes: [0, 1],
+          explication: "On saute d'une chaise pour atterrir dans la nouvelle année, et on casse de la vaisselle devant la porte de ses amis. Plus le tas est gros, plus on est aimé." },
+        { q: "En Colombie, que fait-on à minuit pour voyager pendant l'année ?",
+          choix: ["On fait le tour du pâté de maisons avec une valise vide", "On dort avec son passeport", "On mange une carte du monde en pain d'épices", "On dessine un avion sur sa main"], bonnes: [0],
+          explication: "On fait le tour du quartier avec une valise vide. Vu ce qui nous attend, je crois qu'on peut s'en passer cette année." },
+        { q: "Comment s'appelle la fête du Nouvel An en Écosse ?",
+          choix: ["Halloween", "Hogmanay", "Highland Night", "Burns Night"], bonnes: [1],
+          explication: "Hogmanay. Et la première personne qui franchit le seuil après minuit apporte la chance pour toute l'année." },
+        { q: "En Grèce, que cache-t-on dans le gâteau du Nouvel An ?",
+          choix: ["Une fève", "Une bague", "Une pièce de monnaie", "Un petit mot"], bonnes: [2],
+          explication: "Une pièce de monnaie : celui qui la trouve dans sa part aura de la chance toute l'année." },
+        { q: "En Allemagne, quelles sont les traditions du 31 décembre ?",
+          choix: ["Regarder le sketch « Dinner for One » à la télé", "Lire l'avenir dans du métal ou de la cire fondus", "Cacher des œufs dans la maison", "Se baigner dans la mer du Nord à minuit"], bonnes: [0, 1],
+          explication: "On regarde tous les ans le même sketch anglais en noir et blanc, et on verse du métal ou de la cire fondus dans l'eau froide pour lire l'avenir dans la forme obtenue." },
+        { q: "En Italie, quelle couleur de sous-vêtements porte-t-on le 31 pour avoir de la chance ?",
+          choix: ["Blanc", "Doré", "Rouge", "Vert"], bonnes: [2],
+          explication: "Rouge, pour la chance et l'amour. Je dis ça, je dis rien." },
+        { q: "Quel pays passe en premier à la nouvelle année ?",
+          choix: ["La Nouvelle-Zélande", "Le Japon", "L'Australie", "Les Kiribati"], bonnes: [3],
+          explication: "Les Kiribati, dans le Pacifique : ils fêtent la nouvelle année quatorze heures avant Londres." },
+        { q: "En Russie, que fait-on de son vœu pendant les douze coups de minuit ?",
+          choix: ["On l'écrit, on le brûle et on boit les cendres dans sa coupe de champagne", "On le crie par la fenêtre", "On l'enterre dans la neige", "On le glisse sous son oreiller"], bonnes: [0],
+          explication: "On l'écrit sur un papier, on le brûle, on met les cendres dans sa coupe et on la boit avant le dernier coup de minuit. Il faut être rapide." },
+        { q: "Et chez nous, en France, où s'embrasse-t-on à minuit ?",
+          choix: ["Sous le gui", "Sous le sapin", "Sur le balcon", "Partout, tant que c'est avec toi"], bonnes: [0, 3],
+          explication: "Sous le gui, c'est la tradition. Mais avec toi, n'importe où fera l'affaire." }
+      ]
+    },
 
-    "2026-12-29": { type: "texte", texte: "À COMPLÉTER : la case du 29 décembre" }
+    "2026-12-29": { type: "question", texte: "2027 approche. Les résolutions, c'est peut-être pas notre truc, mais prenons, si ça te dit, des objectifs pour 2027." }
   }
 };
