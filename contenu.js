@@ -406,6 +406,22 @@ window.CONTENU = {
       delaiIndiceMinutes: 5
     },
 
-    "2026-12-24": { type: "cadeau", texte: "Un week-end en amoureux" }
+    "2026-12-24": { type: "cadeau", texte: "Un week-end en amoureux" },
+
+    // ── La suite, du 25 au 29 ──
+    // Ces cases restent invisibles jusqu'au 24. Quand il a ouvert le bon du 24, une enveloppe
+    // apparaît sous la grille ; en la touchant, la case du lendemain se pose et celle d'après
+    // apparaît floue. Ensuite, une case de plus se dévoile chaque jour.
+    // Chaque case peut prendre n'importe quel type ci-dessus (photo, question, bon, pochette…).
+
+    "2026-12-25": { type: "texte", texte: "À COMPLÉTER : la case du 25 décembre" },
+
+    "2026-12-26": { type: "texte", texte: "À COMPLÉTER : la case du 26 décembre" },
+
+    "2026-12-27": { type: "texte", texte: "À COMPLÉTER : la case du 27 décembre" },
+
+    "2026-12-28": { type: "texte", texte: "À COMPLÉTER : la case du 28 décembre" },
+
+    "2026-12-29": { type: "texte", texte: "À COMPLÉTER : la case du 29 décembre" }
   }
 };

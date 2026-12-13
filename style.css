@@ -610,3 +610,14 @@ body.verrouille .entete, body.verrouille .grille, body.verrouille .barre-test { 
 [data-decor="sapins"] .grille { padding-bottom: 96px; }
 [data-decor="etoile"] .entete, [data-decor="guirlande"] .entete { padding-top: calc(56px + env(safe-area-inset-top)); }
 [data-decor="etoile"] .decor, [data-decor="guirlande"] .decor { top: env(safe-area-inset-top); }
+
+/* ── La suite, après le 24 : enveloppe sous décembre, cases qui se dévoilent ── */
+.env-zone-suite { padding: 26px 0 4px; }
+.enveloppe.env-suite { width: min(62%, 210px); margin-top: 0; }
+.enveloppe.env-suite.partie { transition: transform .45s ease-in, opacity .45s ease-in; transform: translateY(16px) scale(.85); opacity: 0; }
+.case.suite { outline: 1.5px dashed var(--or); outline-offset: 2px; }
+.case.suite.aujourdhui { outline-style: solid; outline-width: 2px; }
+.case.floue { filter: blur(1.4px); opacity: .8; }
+.case.arrive { animation: arrive-case .75s cubic-bezier(.2, .8, .3, 1.15) backwards; }
+@keyframes arrive-case { from { transform: translateY(80px) scale(.4) rotate(-6deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .case.arrive { animation: none; } }

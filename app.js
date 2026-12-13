@@ -157,6 +157,33 @@
   // Les jours passés comptent comme déjà ouverts ; seul le jour même attend d'être ouvert.
   const dejaOuverte = (iso) => ouvertes.has(iso) || (!toutOuvert() && iso < aujourdhui());
 
+  /* ───────── La suite, après le 24 ───────── */
+
+  // Les cases après le 24 restent invisibles tant que le bon du 24 n'est pas ouvert.
+  // Une enveloppe apparaît alors sous la grille ; une fois ouverte, la case du lendemain
+  // est nette, celle d'après floue, et les suivantes restent cachées : une de plus chaque jour.
+  const DERNIER_AVENT = '2026-12-24';
+  const estSuite = (iso) => iso > DERNIER_AVENT;
+  let suiteOuverteEnTest = false;
+  const suiteOuverte = () => modeTest ? suiteOuverteEnTest : stock.lire('avent-suite') === '1';
+  function plusJours(iso, n) {
+    const [a, m, j] = iso.split('-').map(Number);
+    return isoDe(new Date(a, m - 1, j + n));
+  }
+  // 'nette', 'floue' ou null (cachée).
+  function visibiliteSuite(iso) {
+    if (toutOuvert()) return 'nette';
+    if (!suiteOuverte()) return null;
+    const auj = aujourdhui();
+    if (iso <= plusJours(auj, 1)) return 'nette';
+    if (iso === plusJours(auj, 2)) return 'floue';
+    return null;
+  }
+  const enveloppeAttendue = () => !toutOuvert() && !suiteOuverte() && JOURS.some(estSuite)
+    && estDispo(DERNIER_AVENT) && dejaOuverte(DERNIER_AVENT);
+  let animerSuite = false;
+  let enveloppeAnnoncee = false;
+
   /* ───────── Grille ───────── */
 
   function afficherGrille() {
@@ -165,19 +192,35 @@
     const auj = aujourdhui();
     for (const [num, nom] of [['11', 'Novembre'], ['12', 'Décembre']]) {
       const grille = h('div', { class: 'cases' });
+      let rangSuite = 0;
       for (const iso of JOURS.filter((j) => j.slice(5, 7) === num)) {
+        const vue = estSuite(iso) ? visibiliteSuite(iso) : 'nette';
+        if (!vue) continue;
         const dispo = estDispo(iso);
         const classes = ['case', dispo ? 'dispo' : 'fermee'];
-        if (dispo && dejaOuverte(iso)) classes.push('ouverte');
+        const ouverte = dispo && dejaOuverte(iso);
+        if (ouverte) classes.push('ouverte');
         if (iso === auj) classes.push('aujourdhui');
+        let style = null;
+        if (estSuite(iso)) {
+          if (!ouverte) classes.push('suite');
+          if (vue === 'floue') classes.push('floue');
+          if (animerSuite && !MOINS_ANIM) {
+            classes.push('arrive');
+            style = 'animation-delay:' + (150 + rangSuite++ * 550) + 'ms';
+          }
+        }
         grille.append(h('button', {
           type: 'button',
           class: classes.join(' '),
-          'aria-label': majuscule(dateLisible(iso, true)) + (dispo ? '' : ', pas encore ouverte'),
+          style,
+          'aria-label': vue === 'floue' ? 'Une surprise à venir' : majuscule(dateLisible(iso, true)) + (dispo ? '' : ', pas encore ouverte'),
           onclick: (e) => clicCase(iso, e.currentTarget)
         }, h('span', { class: 'num', text: String(Number(iso.slice(8))) })));
       }
-      racine.append(h('section', { class: 'mois' }, h('h2', { text: nom }), grille));
+      const section = h('section', { class: 'mois' }, h('h2', { text: nom }), grille);
+      if (num === '12' && enveloppeAttendue()) section.append(enveloppeSuite());
+      racine.append(section);
     }
     $('#barre-test').hidden = !modeTest;
     $('#quitter-test').hidden = DEMO;
@@ -187,6 +230,50 @@
         ? 'Mode test : toutes les cases sont ouvertes.'
         : 'Mode test : date simulée au ' + dateLisible(aujourdhui(), false) + '.';
     majBoutonBons();
+  }
+
+  // L'enveloppe de la suite, sous décembre : scellée d'un cœur, sans texte.
+  // En la touchant, le rabat s'ouvre, elle s'efface et les nouvelles cases arrivent une à une.
+  function enveloppeSuite() {
+    const env = h('button', { type: 'button', class: 'enveloppe env-suite', 'aria-label': 'Ouvrir l\'enveloppe' },
+      h('span', { class: 'env-fond' }),
+      h('span', { class: 'env-poche' }),
+      h('span', { class: 'env-rabat' }),
+      h('span', { class: 'env-sceau' }, coeurSvg()));
+    const aide = h('p', { class: 'env-aide', text: 'Touche l\'enveloppe' });
+    const zoneEnv = h('div', { class: 'env-zone-suite' }, env, aide);
+
+    // Première apparition : quelques flocons, et l'enveloppe vient se placer à l'écran.
+    if (!enveloppeAnnoncee) {
+      enveloppeAnnoncee = true;
+      setTimeout(() => {
+        env.scrollIntoView({ behavior: MOINS_ANIM ? 'auto' : 'smooth', block: 'center' });
+        if (!MOINS_ANIM) pluie(FLOCON, 18, BLEUS, { taille: [10, 20], duree: [3, 2], delai: 1 });
+      }, 350);
+    }
+
+    env.addEventListener('click', () => {
+      if (env.classList.contains('ouverte')) return;
+      env.classList.add('ouverte');
+      env.setAttribute('aria-label', 'Enveloppe ouverte');
+      aide.remove();
+      if (modeTest) suiteOuverteEnTest = true;
+      else stock.ecrire('avent-suite', '1');
+      if (!MOINS_ANIM) {
+        const { x, y } = centreDe(env);
+        gerbe(ETOILE, x, y, 14, ORS, 80);
+        if (ANIM === 'flocons') pluie(FLOCON, 16, BLEUS, { taille: [10, 20], duree: [2.5, 1.5], delai: 0.6 });
+      }
+      setTimeout(() => {
+        env.classList.add('partie');
+        setTimeout(() => {
+          animerSuite = true;
+          afficherGrille();
+          animerSuite = false;
+        }, MOINS_ANIM ? 0 : 450);
+      }, MOINS_ANIM ? 0 : 900);
+    });
+    return zoneEnv;
   }
 
   /* ───────── Bouton « Mes bons » ───────── */
@@ -342,10 +429,10 @@
     const rendu = RENDUS[jour.type];
     const origine = pointOrigine;
     montrerFenetre(majuscule(dateLisible(iso, true)), avecSuite(jour, rendu(jour, iso)));
-    if (!modeTest) {
-      ouvertes.add(iso);
-      stock.ecrire('avent-ouvertes', JSON.stringify([...ouvertes]));
-    }
+    // En mode test, l'ouverture compte pour la visite en cours (l'enveloppe du 24 en dépend)
+    // mais n'est pas enregistrée.
+    ouvertes.add(iso);
+    if (!modeTest) stock.ecrire('avent-ouvertes', JSON.stringify([...ouvertes]));
     if (!['spa', 'cadeau'].includes(jour.type)) fete(origine);
   }
 
@@ -451,7 +538,7 @@
   /* ───────── Rendus simples ───────── */
 
   function rendreTexte(j) {
-    return h('div', null, h('p', { class: 'grand', text: j.texte }));
+    return h('div', null, h('p', { class: aCompleter(j.texte) ? 'a-completer' : 'grand', text: j.texte }));
   }
 
   function rendreQuestion(j) {
