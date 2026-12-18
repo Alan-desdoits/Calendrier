@@ -630,3 +630,12 @@ body.verrouille .entete, body.verrouille .grille, body.verrouille .barre-test { 
   border: 0; border-radius: 999px; padding: 3px 10px; min-height: 30px;
 }
 .jour-test[hidden] { display: none; }
+
+/* Sous le bon du 24 : l'enveloppe monte du bas de la fenêtre et dépasse à moitié, une fois le bon lu */
+.env-depasse {
+  height: calc(150px + env(safe-area-inset-bottom)); padding-top: 22px; overflow: hidden;
+  margin: 14px -20px calc(-38px - env(safe-area-inset-bottom));
+}
+.env-depasse .enveloppe { width: 210px; margin: 0 auto; rotate: -4deg; animation: depasse 1.1s cubic-bezier(.2, .8, .3, 1.1) 2.4s backwards; }
+@keyframes depasse { from { transform: translateY(170px); } }
+@media (prefers-reduced-motion: reduce) { .env-depasse .enveloppe { animation: none; } }

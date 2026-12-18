@@ -232,14 +232,18 @@
     majBoutonBons();
   }
 
+  const morceauxEnveloppe = () => [
+    h('span', { class: 'env-fond' }),
+    h('span', { class: 'env-poche' }),
+    h('span', { class: 'env-rabat' }),
+    h('span', { class: 'env-sceau' }, coeurSvg())
+  ];
+
   // L'enveloppe de la suite, sous décembre : scellée d'un cœur, sans texte.
   // En la touchant, le rabat s'ouvre, elle s'efface et les nouvelles cases arrivent une à une.
   function enveloppeSuite() {
     const env = h('button', { type: 'button', class: 'enveloppe env-suite', 'aria-label': 'Ouvrir l\'enveloppe' },
-      h('span', { class: 'env-fond' }),
-      h('span', { class: 'env-poche' }),
-      h('span', { class: 'env-rabat' }),
-      h('span', { class: 'env-sceau' }, coeurSvg()));
+      morceauxEnveloppe());
     const aide = h('p', { class: 'env-aide', text: 'Touche l\'enveloppe' });
     const zoneEnv = h('div', { class: 'env-zone-suite' }, env, aide);
 
@@ -900,7 +904,7 @@
 
   /* ───────── Cadeau (spa et 24 décembre) ───────── */
 
-  function cadeau({ indice, revele, iso }) {
+  function cadeau({ indice, revele, apres, iso }) {
     const racine = h('div', { class: 'cadeau-zone' });
     const boite = h('button', { type: 'button', class: 'cadeau', 'aria-label': 'Ouvrir le cadeau' },
       h('span', { class: 'c-boite' }),
@@ -925,7 +929,8 @@
           const contenu = revele();
           racine.append(contenu,
             h('div', { class: 'boutons', style: 'justify-content:center' },
-              h('button', { type: 'button', class: 'bouton discret', onclick: () => ouvrirCase(iso) }, 'Revoir l\'ouverture')));
+              h('button', { type: 'button', class: 'bouton discret', onclick: () => ouvrirCase(iso) }, 'Revoir l\'ouverture')),
+            (apres && apres()) || '');
           // Lire la mise en page fige l'état de départ, pour que la transition se joue.
           const anime = contenu.querySelector('.ticket') || contenu;
           void anime.offsetWidth;
@@ -958,7 +963,12 @@
         h('div', { class: 'ticket' },
           h('div', { class: 'ticket-cadre' },
             h('p', { class: 'ticket-texte', text: j.texte }),
-            coeurSvg('coeur-svg'))))
+            coeurSvg('coeur-svg')))),
+      // Tant que l'enveloppe n'a pas été ouverte, elle dépasse sous le bon : il reste une surprise.
+      // La toucher ferme la fenêtre, et la page descend jusqu'à elle, sous la grille.
+      apres: () => enveloppeAttendue() && h('div', { class: 'env-depasse' },
+        h('button', { type: 'button', class: 'enveloppe', 'data-fermer': true, 'aria-label': 'Voir l\'enveloppe' },
+          morceauxEnveloppe()))
     });
   }
 
